@@ -209,7 +209,16 @@ export default function Home() {
                 )
               })}
             </div>
-            <p className="download-note">Verify the package checksum before running it. The Windows launcher's online mode asks for your node's TLS certificate fingerprint; without one, use Mining Mode with a local node.</p>
+            <div className="download-key">
+              <p>Release key fingerprint</p>
+              <code>{release.signing.fingerprint}</code>
+              <p>
+                <a href={release.signing.checksumsUrl}>SHA256SUMS.txt</a>{" · "}
+                <a href={release.signing.signatureUrl}>Signature</a>{" · "}
+                <a href={release.signing.publicKeyUrl}>Public key</a>
+              </p>
+            </div>
+            <p className="download-note">Verify the signature and the package checksum before running it. The same fingerprint is published in the GitHub README and the BitcoinTalk thread. The Windows launcher's online mode asks for your node's TLS certificate fingerprint; without one, use Mining Mode with a local node.</p>
             <a className="text-link" href={links.core}>Build from source <ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </section>

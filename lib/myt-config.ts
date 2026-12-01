@@ -19,6 +19,12 @@ export const mytConfig = {
   mainnetRelease: {
     tag,
     releaseUrl,
+    signing: {
+      fingerprint: "23A9 FA9F A90F 2901 6A3C  9A40 E3DD A543 E9DE 9A03",
+      publicKeyUrl: assetBase + "MYT_RELEASE_PUBKEY.asc",
+      checksumsUrl: assetBase + "SHA256SUMS.txt",
+      signatureUrl: assetBase + "SHA256SUMS.txt.asc",
+    },
     assets: [
       {
         platform: "Windows",
