@@ -179,6 +179,10 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .download-card summary { cursor: pointer; width: fit-content; font-size: 13px; font-weight: 570; }
 .download-card code { display: block; margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; user-select: all; }
 .download-note { color: #4f5b70; font-size: 14px; margin: 20px 0 10px; line-height: 1.55; }
+.download-key { margin-top: 24px; font-size: 14px; color: #4f5b70; }
+.download-key p { margin: 0; }
+.download-key code { display: block; margin: 6px 0 8px; font-size: 14px; color: #111827; overflow-wrap: anywhere; user-select: all; }
+.download-key a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer { border-top: 1px solid var(--border); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 30px; }

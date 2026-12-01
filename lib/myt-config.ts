@@ -12,13 +12,19 @@ export const mytConfig = {
     explorerMainnet: "https://explorer.myt-coin.com/",
     explorerTestnet: "https://testnet-explorer.myt-coin.com/",
     machineRepo: "https://github.com/MYT-Core/MYT-Machine",
-    machineRelease: "https://github.com/MYT-Core/MYT-Machine/releases/tag/v0.6.0-rc2",
+    machineRelease: "https://github.com/MYT-Core/MYT-Machine/releases/tag/v0.6.0",
     discord: "https://discord.gg/nuWjx7kvqp",
     bitcointalk: "https://bitcointalk.org/index.php?topic=5577468.0",
   },
   mainnetRelease: {
     tag,
     releaseUrl,
+    signing: {
+      fingerprint: "23A9 FA9F A90F 2901 6A3C  9A40 E3DD A543 E9DE 9A03",
+      publicKeyUrl: assetBase + "MYT_RELEASE_PUBKEY.asc",
+      checksumsUrl: assetBase + "SHA256SUMS.txt",
+      signatureUrl: assetBase + "SHA256SUMS.txt.asc",
+    },
     assets: [
       {
         platform: "Windows",
