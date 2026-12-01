@@ -131,7 +131,7 @@ export default function Home() {
               </p>
               <div className="machine-actions">
                 <a className="button button-primary" href={links.machineRepo}>Explore MYT Machine <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <a className="text-link" href={links.machineRelease}>Release candidate notes <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className="text-link" href={links.machineRelease}>Release notes v0.6.0 <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             </div>
 
@@ -174,9 +174,9 @@ export default function Home() {
                   randomized BBS presentation while the exact count, history and counterparties stay private.
                 </p>
                 <ul className="status-list">
-                  <li><span className="dot dot-ok" /> 4A–4E released and tested on Linux and Windows</li>
-                  <li><span className="dot dot-wait" /> 4F (BBS disclosure) in release-candidate review</li>
-                  <li><span className="dot dot-wait" /> Independent cryptographic review pending</li>
+                  <li><span className="dot dot-ok" /> 4A–4F released in v0.6.0, tested on Linux and Windows</li>
+                  <li><span className="dot dot-ok" /> Internal security review, all findings fixed</li>
+                  <li><span className="dot dot-wait" /> No independent third-party audit yet</li>
                 </ul>
               </div>
             </div>
