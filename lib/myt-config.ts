@@ -1,5 +1,5 @@
 const core = "https://github.com/MYT-Core/MYT"
-const tag = "v1.0.3-mainnet"
+const tag = "v1.1.0-mainnet"
 const releaseUrl = core + "/releases/tag/" + tag
 const assetBase = core + "/releases/download/" + tag + "/"
 
@@ -8,7 +8,7 @@ export const mytConfig = {
     githubRepo: "https://github.com/MYT-Core",
     core,
     whitepaperRepo: "https://github.com/MYT-Core/MYT-Whitepaper",
-    whitepaperPdf: "/MYT_Whitepaper_v1.4.pdf",
+    whitepaperPdf: "/MYT_Whitepaper_v1.5.pdf",
     explorerMainnet: "https://explorer.myt-coin.com/",
     explorerTestnet: "https://testnet-explorer.myt-coin.com/",
     machineRepo: "https://github.com/MYT-Core/MYT-Machine",
@@ -29,18 +29,18 @@ export const mytConfig = {
       {
         platform: "Windows",
         format: "x86-64 · ZIP",
-        url: assetBase + "myt-v1.0.3-mainnet-win64.zip",
-        sha256: "05ff36f3a80c307f5d226de1d8512266c2f8c859f4d64f34ac40a377909ee9eb",
+        url: assetBase + "myt-v1.1.0-mainnet-win64.zip",
+        sha256: "39f58e09d4c5b55a697c7534cb475dfce9924877ecf2cf54b35e359c17313f2f",
       },
       {
         platform: "Linux",
         format: "x86-64 · TAR.GZ",
-        url: assetBase + "myt-v1.0.3-mainnet-linux-x86_64.tar.gz",
-        sha256: "6cad7d36fc18d477ca9ca92110f97547e2f9fe04e59c1d0c78f252621910ba53",
+        url: assetBase + "myt-v1.1.0-mainnet-linux-x86_64.tar.gz",
+        sha256: "8908bb4f1b3ed67273eb1a354ee9e78a18040309902d9780dadfa08ffa9299a3",
       },
     ],
   },
-  whitepaperVersion: "v1.4",
+  whitepaperVersion: "v1.5",
   specs: [
     { label: "Proof of work", value: "RandomX" },
     { label: "Block target", value: "60 seconds" },
