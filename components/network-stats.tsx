@@ -18,6 +18,13 @@ const metrics = [
   { label: "Estimated nodes", key: "nodes", icon: Network },
 ] as const
 
+function isStats(value: unknown): value is Stats {
+  if (typeof value !== "object" || value === null) return false
+  const v = value as Record<string, unknown>
+  return typeof v.blockHeight === "string" && typeof v.hashrate === "string" && typeof v.nodes === "string"
+    && (v.updatedAt === null || typeof v.updatedAt === "string") && typeof v.live === "boolean"
+}
+
 export function NetworkStats() {
   const [stats, setStats] = useState(initial)
   const [loading, setLoading] = useState(true)
@@ -28,10 +35,12 @@ export function NetworkStats() {
     async function refresh() {
       try {
         const response = await fetch("/api/network-stats", {
+          cache: "no-store",
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]),
         })
         if (!response.ok) throw new Error("Could not load statistics")
-        const next: Stats = await response.json()
+        const next: unknown = await response.json()
+        if (!isStats(next)) throw new Error("Unexpected statistics format")
         if (!controller.signal.aborted) setStats(next)
       } catch {
         if (!controller.signal.aborted) setStats((last) => ({ ...last, live: false }))

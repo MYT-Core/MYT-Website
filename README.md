@@ -9,20 +9,23 @@ pnpm dev
 ```
 
 Run pnpm build for a production build and pnpm start for a Node deployment.
-On Vercel, use the Next.js preset and the tracked pnpm lockfile.
+Run pnpm test for the regression tests (Node.js and Cloudflare workerd).
+
+Production runs on Cloudflare Workers via OpenNext. Build, deploy, routing
+and rollback are described in docs/cloudflare-deployment.md.
 
 The downloads in lib/myt-config.ts bind each binary to the exact Mainnet tag
 and SHA-256 digest. Update the tag, both asset names, and both verified digests
 together when publishing new Core binaries.
 
-The statistics route reads one HTTPS endpoint. It defaults to the Mainnet
-Explorer home page. To use a single JSON endpoint, set the server-side
-MYT_MAINNET_EXPLORER_STATS_URL to its full HTTPS URL. Accepted JSON fields
-include height, hash_rate and running_nodes, optionally under data. For the
-previous MYT_MAINNET_EXPLORER_API_URL setting, replace the base URL with the
-complete URL in the new variable. The response is cached for 30 seconds.
-
-The default statistics source is the explorer JSON endpoint /api/networkinfo,
-not the slower HTML homepage. MYT_MAINNET_EXPLORER_STATS_URL can override it.
+The statistics route (lib/network-stats.ts) reads the Mainnet Explorer JSON
+endpoint https://explorer.myt-coin.com/api/networkinfo. The server-side
+MYT_MAINNET_EXPLORER_STATS_URL can replace it with another complete HTTPS URL;
+MYT_MAINNET_EXPLORER_URL is treated as the Explorer base URL and
+/api/networkinfo is appended. The Explorer HTML page is not used. Accepted JSON
+fields include height, hash_rate and running_nodes, optionally under data.
+Redirects are rejected, never followed. Upstream data is refreshed at most every
+30 seconds, shown as live only when it is at most five minutes old (a shared
+cache's Age header counts), and dropped after six hours.
 If the upstream does not provide a node count, the UI leaves that value unknown;
 peer counts are not presented as a network-wide node count.

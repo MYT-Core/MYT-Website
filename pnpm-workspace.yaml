@@ -1,3 +1,17 @@
+# pnpm 11 blocks dependency install scripts unless they are approved here.
+# Only these two are approved, both required for the Cloudflare Workers build
+# and local Workers runtime (wrangler, OpenNext, miniflare):
+#   esbuild - installs its platform binary (bundler used by OpenNext/wrangler)
+#   workerd - installs the Cloudflare Workers runtime binary
+# Every other dependency keeps its install scripts blocked.
+allowBuilds:
+  esbuild: true
+  workerd: true
 overrides:
   baseline-browser-mapping: 2.11.0
   source-map-js: 1.2.2
+  # Build/test tooling only (not in the Worker bundle or the browser):
+  # ws <8.23.0 GHSA-37g9-w4hg-h9qr (via miniflare/wrangler),
+  # terser <5.51.3 GHSA-6jpm-p5cq-9q44 (via @opennextjs/aws, vite).
+  ws@>=8.0.0 <8.23.0: 8.23.1
+  terser@>=5.0.0 <5.51.3: 5.51.4

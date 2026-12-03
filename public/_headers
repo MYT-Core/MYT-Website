@@ -1,0 +1,22 @@
+# Cloudflare Workers static assets: response headers for files served directly
+# from .open-next/assets (/_next/static/*, images, PDFs, icons). These requests
+# never reach the Next.js server, so the headers() in next.config.mjs do not
+# apply to them. Keep the values identical to next.config.mjs.
+# Under Node.js hosting (next start) this file has no effect.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# PDFs are rendered by the browser's built-in viewer, which object-src 'none'
+# can block. Same exception as in next.config.mjs: no CSP, all other headers.
+/*.pdf
+  ! Content-Security-Policy
+
+# Build output with content hashes in the file name; safe to cache forever.
+# Same rule that `opennextjs-cloudflare migrate` created for the initial deployment.
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
