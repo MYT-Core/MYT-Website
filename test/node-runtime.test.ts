@@ -28,7 +28,7 @@ async function category(path: string, timeoutMs = 4_000): Promise<FailureCategor
 describe("Node.js runtime fetch", () => {
   it("reads a successful response", async () => {
     const result = await fetchUpstreamStats(new URL(upstream.origin + "/ok"), nodeFetch)
-    expect(result.stats).toEqual({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "—" })
+    expect(result.stats).toEqual({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "Unknown" })
   })
 
   it.each([301, 302, 303, 307, 308])("rejects HTTP %i and never requests the Location", async (status) => {
@@ -84,7 +84,7 @@ describe("Node.js runtime fetch", () => {
 
   it("accepts a response without a node count", async () => {
     const result = await fetchUpstreamStats(new URL(upstream.origin + "/no-nodes"), nodeFetch)
-    expect(result.stats).toEqual({ blockHeight: "1,234", hashrate: "16.11 KH/s", nodes: "—" })
+    expect(result.stats).toEqual({ blockHeight: "1,234", hashrate: "16.11 KH/s", nodes: "Unknown" })
   })
 
   it("maps a refused connection to network", async () => {

@@ -19,6 +19,9 @@
 import { mytConfig } from "./myt-config"
 
 export const UNKNOWN = "—"
+// Shown for the network-wide node count whenever no such count is available.
+// A local peer count is never shown in its place.
+export const NODES_UNKNOWN = "Unknown"
 export const REFRESH_INTERVAL_MS = 30_000
 export const UPSTREAM_TIMEOUT_MS = 4_000
 export const MAX_BODY_BYTES = 512 * 1024
@@ -35,7 +38,7 @@ export type Env = Readonly<Record<string, string | undefined>>
 export type FetchLike = (input: string, init: RequestInit) => Promise<Response>
 export type UpstreamResult = { stats: Stats; generatedAt: number }
 
-export const EMPTY_STATS: Stats = Object.freeze({ blockHeight: UNKNOWN, hashrate: UNKNOWN, nodes: UNKNOWN })
+export const EMPTY_STATS: Stats = Object.freeze({ blockHeight: UNKNOWN, hashrate: UNKNOWN, nodes: NODES_UNKNOWN })
 
 export type FailureCategory =
   | "config"
@@ -85,6 +88,11 @@ export function resolveStatsUrl(env: Env): URL {
   } catch {
     throw new StatsError("config")
   }
+}
+
+export function formatNodes(value: unknown): string {
+  const formatted = formatInteger(value)
+  return formatted === UNKNOWN ? NODES_UNKNOWN : formatted
 }
 
 export function formatInteger(value: unknown): string {
@@ -149,8 +157,11 @@ export function parseStats(text: string): Stats {
     blockHeight: formatInteger(pick(data, ["height", "block_height", "blockHeight"])),
     hashrate: formatHashrate(pick(data, ["hash_rate", "hashrate", "network_hashrate"])),
     // Only an explicit network-wide count is accepted. Peer connection counts
-    // (incoming/outgoing_connections_count) describe one node, not the network.
-    nodes: formatInteger(pick(data, ["running_nodes", "visible_nodes", "node_count", "nodes"])),
+    // (incoming/outgoing_connections_count) describe one node, not the network;
+    // "visible_nodes" is not accepted because the Explorer used that name for
+    // its local peer count plus one. Without a network-wide count the value is
+    // "Unknown".
+    nodes: formatNodes(pick(data, ["running_nodes", "node_count", "nodes"])),
   }
   // A node count alone is not a usable snapshot; block height or hashrate is required.
   if (stats.blockHeight === UNKNOWN && stats.hashrate === UNKNOWN) throw new StatsError("no_values")

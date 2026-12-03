@@ -15,7 +15,7 @@ const initial: Stats = { blockHeight: "—", hashrate: "—", nodes: "—", upda
 const metrics = [
   { label: "Block height", key: "blockHeight", icon: Activity },
   { label: "Network hashrate", key: "hashrate", icon: Cpu },
-  { label: "Estimated nodes", key: "nodes", icon: Network },
+  { label: "Nodes in the network", key: "nodes", icon: Network },
 ] as const
 
 function isStats(value: unknown): value is Stats {
