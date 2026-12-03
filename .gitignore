@@ -25,3 +25,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Cloudflare Workers / OpenNext build output and local state
+/.open-next/
+/.wrangler/
+.dev.vars*
+# local test bundles
+/test/.workers-build/

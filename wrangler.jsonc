@@ -1,0 +1,46 @@
+// Cloudflare Workers configuration for the production Worker "myt-website".
+// See docs/cloudflare-deployment.md before changing anything in this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Production Worker name. Must stay "myt-website": a different name would
+  // create and deploy a second Worker instead of updating the existing one.
+  "name": "myt-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-29",
+  // nodejs_compat: required by the OpenNext server bundle.
+  // global_fetch_strictly_public: subrequests to hostnames in the same zone
+  // (explorer.myt-coin.com) take the public path, so the Explorer's proxied
+  // DNS record, Origin Rules and SSL configuration apply as for any visitor.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+
+  // ---- Production routing: deliberately NOT managed by this file ----------
+  // The Worker Routes myt-coin.com/* and www.myt-coin.com/* are managed in the
+  // Cloudflare dashboard. "routes", "route" and custom domains are omitted on
+  // purpose: Wrangler 4.170.0 only calls the routes API when routes are
+  // configured (then it REPLACES all routes of the Worker). Without them,
+  // existing routes and their DNS records are left untouched.
+  // A test (test/cloudflare-config.test.ts) fails if routes are added here.
+
+  // Must be explicit. Wrangler's default is "workers_dev = no routes in this
+  // file"; the existing myt-website.myt-infrastructure.workers.dev URL is
+  // enabled today and stays enabled.
+  "workers_dev": true,
+  // Must be explicit. Omitted, Wrangler sends no value and preview URLs
+  // follow workers_dev (enabled), which is the state the automatic
+  // deployment produced. See docs/cloudflare-deployment.md.
+  "preview_urls": true,
+
+  // Keep runtime variables set in the dashboard (for example
+  // MYT_MAINNET_EXPLORER_STATS_URL). Without this, a deploy deletes every
+  // plain-text/JSON variable that is not listed in this file. Secrets are
+  // always kept by wrangler deploy.
+  "keep_vars": true
+
+  // "observability" (Workers Logs) is omitted on purpose: Wrangler then sends
+  // no observability setting and the dashboard setting is not changed by this
+  // file. Enabling it stores invocation metadata; decide that separately.
+}

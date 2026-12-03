@@ -8,10 +8,15 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:upload": "opennextjs-cloudflare upload",
+    "cf:dry-run": "wrangler deploy --dry-run"
   },
   "dependencies": {
-    "@vercel/analytics": "2.0.1",
     "geist": "1.9.2",
     "lucide-react": "0.454.0",
     "next": "16.4.6",
@@ -19,9 +24,15 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261129.0-beta",
+    "typescript": "^5",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "wrangler": "4.170.0"
   }
 }
