@@ -99,7 +99,7 @@ describe("Cloudflare Workers runtime (workerd)", () => {
   it("reads a successful Explorer response", async () => {
     expect(await call("/upstream?target=" + up("/ok"))).toEqual({
       result: "ok",
-      stats: { blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "—" },
+      stats: { blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "Unknown" },
     })
   })
 
@@ -147,7 +147,7 @@ describe("Cloudflare Workers runtime (workerd)", () => {
   })
 
   it("accepts a response without a node count", async () => {
-    expect((await call("/upstream?target=" + up("/no-nodes"))).stats).toEqual({ blockHeight: "1,234", hashrate: "16.11 KH/s", nodes: "—" })
+    expect((await call("/upstream?target=" + up("/no-nodes"))).stats).toEqual({ blockHeight: "1,234", hashrate: "16.11 KH/s", nodes: "Unknown" })
   })
 
   it("serves concurrent requests with one upstream request and no cross-request promise warning", async () => {
@@ -156,7 +156,7 @@ describe("Cloudflare Workers runtime (workerd)", () => {
     const results = await Promise.all(Array.from({ length: 12 }, () => call("/api/network-stats")))
     expect(upstream.hits.get("/slow-ok")).toBe(1)
     for (const result of results) {
-      expect(result).toMatchObject({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "—", live: true })
+      expect(result).toMatchObject({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "Unknown", live: true })
       expect(typeof result.updatedAt).toBe("string")
     }
     expect(runtimeLog.join("")).not.toMatch(/different request context|Cannot perform I\/O on behalf of a different request/i)
@@ -165,7 +165,7 @@ describe("Cloudflare Workers runtime (workerd)", () => {
   it("logs only the failure category from inside workerd", async () => {
     runtimeLog.length = 0
     const result = await call("/svc?name=redirecting&upstream=/redirect/301")
-    expect(result).toEqual({ blockHeight: "—", hashrate: "—", nodes: "—", updatedAt: null, live: false })
+    expect(result).toEqual({ blockHeight: "—", hashrate: "—", nodes: "Unknown", updatedAt: null, live: false })
     await new Promise((resolve) => setTimeout(resolve, 200))
     const lines = runtimeLog.filter((line) => line.includes("network-stats"))
     expect(lines).toHaveLength(1)

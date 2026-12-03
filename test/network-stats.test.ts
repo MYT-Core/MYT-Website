@@ -44,7 +44,7 @@ describe("upstream request", () => {
   it("parses a successful Explorer JSON response", async () => {
     const { fetch, calls } = recordingFetch(() => jsonResponse(explorerBody))
     const result = await fetchUpstreamStats(statsUrl, fetch, { now: () => 1_000_000 })
-    expect(result.stats).toEqual({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "—" })
+    expect(result.stats).toEqual({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "Unknown" })
     expect(result.generatedAt).toBe(1_000_000)
     expect(calls).toHaveLength(1)
   })
@@ -235,18 +235,27 @@ describe("parsing and formatting", () => {
 
   it("keeps the node count unknown when no network-wide count exists", () => {
     const stats = parseStats(JSON.stringify(explorerBody))
-    expect(stats.nodes).toBe("—")
+    expect(stats.nodes).toBe("Unknown")
     expect(stats.blockHeight).toBe("353,390")
     expect(stats.hashrate).toBe("16.11 KH/s")
   })
 
   it("never uses peer connection counts as a node count", () => {
     const stats = parseStats(JSON.stringify({ data: { height: 5, incoming_connections_count: 15, outgoing_connections_count: 1, white_peerlist_size: 44 } }))
-    expect(stats.nodes).toBe("—")
+    expect(stats.nodes).toBe("Unknown")
   })
 
   it("shows an explicit network-wide node count", () => {
     expect(parseStats(JSON.stringify({ data: { height: 5, running_nodes: 12 } })).nodes).toBe("12")
+  })
+
+  it("ignores visible_nodes (the Explorer's local peer count plus one)", () => {
+    expect(parseStats(JSON.stringify({ data: { height: 5, visible_nodes: 16 } })).nodes).toBe("Unknown")
+  })
+
+  it("shows Unknown for an invalid node count", () => {
+    expect(parseStats(JSON.stringify({ data: { height: 5, running_nodes: -3 } })).nodes).toBe("Unknown")
+    expect(parseStats(JSON.stringify({ data: { height: 5, node_count: "many" } })).nodes).toBe("Unknown")
   })
 
   it.each([
@@ -261,7 +270,7 @@ describe("parsing and formatting", () => {
 
   it("treats 1e400 (parsed as Infinity) as invalid", () => {
     const stats = parseStats("{\"data\":{\"height\":3,\"hash_rate\":1e400}}")
-    expect(stats).toEqual({ blockHeight: "3", hashrate: "—", nodes: "—" })
+    expect(stats).toEqual({ blockHeight: "3", hashrate: "—", nodes: "Unknown" })
   })
 
   it("rejects a response with neither block height nor hashrate", () => {
@@ -270,7 +279,7 @@ describe("parsing and formatting", () => {
   })
 
   it("keeps a valid block height when hashrate is invalid (no invented values)", () => {
-    expect(parseStats(JSON.stringify({ data: { height: 9, hash_rate: -1 } }))).toEqual({ blockHeight: "9", hashrate: "—", nodes: "—" })
+    expect(parseStats(JSON.stringify({ data: { height: 9, hash_rate: -1 } }))).toEqual({ blockHeight: "9", hashrate: "—", nodes: "Unknown" })
   })
 
   it("ignores inherited properties", () => {
@@ -334,7 +343,7 @@ describe("statistics service", () => {
     expect(await service.get()).toEqual({
       blockHeight: "353,390",
       hashrate: "16.11 KH/s",
-      nodes: "—",
+      nodes: "Unknown",
       updatedAt: new Date(c.state.t).toISOString(),
       live: true,
     })
@@ -414,7 +423,7 @@ describe("statistics service", () => {
       return jsonResponse(explorerBody)
     }
     const service = createNetworkStatsService({ fetch, env: () => ({}), now: c.now, sleep: c.sleep, log: () => undefined })
-    expect(await service.get()).toEqual({ blockHeight: "—", hashrate: "—", nodes: "—", updatedAt: null, live: false })
+    expect(await service.get()).toEqual({ blockHeight: "—", hashrate: "—", nodes: "Unknown", updatedAt: null, live: false })
     fail = false
     c.state.t += REFRESH_INTERVAL_MS
     expect((await service.get()).live).toBe(true)
@@ -433,7 +442,7 @@ describe("statistics service", () => {
     c.state.t += MAX_STALE_MS
     expect(await service.get()).toMatchObject({ blockHeight: "353,390", live: false, updatedAt: first.updatedAt })
     c.state.t += 1
-    expect(await service.get()).toEqual({ blockHeight: "—", hashrate: "—", nodes: "—", updatedAt: null, live: false })
+    expect(await service.get()).toEqual({ blockHeight: "—", hashrate: "—", nodes: "Unknown", updatedAt: null, live: false })
   })
 
   it("does not mark cache-aged upstream data as live", async () => {
@@ -498,7 +507,7 @@ describe("route handler", () => {
     expect(response.headers.get("cache-control")).toBe("public, s-maxage=30")
     const body = await response.json()
     expect(Object.keys(body).sort()).toEqual(["blockHeight", "hashrate", "live", "nodes", "updatedAt"])
-    expect(body).toMatchObject({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "—", live: true })
+    expect(body).toMatchObject({ blockHeight: "353,390", hashrate: "16.11 KH/s", nodes: "Unknown", live: true })
   })
 
   it("does not expose environment values or error details", async () => {
@@ -510,7 +519,7 @@ describe("route handler", () => {
     const { GET } = await import("@/app/api/network-stats/route")
     const text = await (await GET()).text()
     warn.mockRestore()
-    expect(JSON.parse(text)).toEqual({ blockHeight: "—", hashrate: "—", nodes: "—", updatedAt: null, live: false })
+    expect(JSON.parse(text)).toEqual({ blockHeight: "—", hashrate: "—", nodes: "Unknown", updatedAt: null, live: false })
     expect(text).not.toMatch(/internal-host|private-path|token|refused/)
   })
 })
