@@ -1,5 +1,5 @@
 const core = "https://github.com/MYT-Core/MYT"
-const tag = "v1.1.1-mainnet"
+const tag = "v1.1.2-mainnet"
 const releaseUrl = core + "/releases/tag/" + tag
 const assetBase = core + "/releases/download/" + tag + "/"
 
@@ -29,14 +29,14 @@ export const mytConfig = {
       {
         platform: "Windows",
         format: "x86-64 · ZIP",
-        url: assetBase + "myt-v1.1.1-mainnet-win64.zip",
-        sha256: "95d7448fdca63a32e37a77429f1b8a736db0ebf8e03460d10957f935a03b0015",
+        url: assetBase + "myt-v1.1.2-mainnet-win64.zip",
+        sha256: "14abe419fe797436c2b24664e9cba9355b4d75f4b13032721280124b75b47014",
       },
       {
         platform: "Linux",
         format: "x86-64 · TAR.GZ",
-        url: assetBase + "myt-v1.1.1-mainnet-linux-x86_64.tar.gz",
-        sha256: "d3171ad4ed7afabad324c3387fb13dea33abfa5b7bc343e197395dce4b464c7e",
+        url: assetBase + "myt-v1.1.2-mainnet-linux-x86_64.tar.gz",
+        sha256: "14dc9580365676646eb22a401d531eba125a9ebed54aa04c64f537a63e171d86",
       },
     ],
   },
