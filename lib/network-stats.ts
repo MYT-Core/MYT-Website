@@ -153,6 +153,13 @@ export function parseStats(text: string): Stats {
     throw new StatsError("upstream_status")
   }
   const data = isRecord(parsed.data) ? parsed.data : parsed
+  // The Explorer answers 200 / "success" even when its daemon is unreachable and
+  // then repeats its last snapshot with data.current = false. Treat that as a
+  // failed refresh, so the page falls back to "Last known values" and later to
+  // "Stats unavailable" instead of showing frozen numbers as live.
+  if (data !== parsed && (data.current === false || data.status === false)) {
+    throw new StatsError("upstream_status")
+  }
   const stats: Stats = {
     blockHeight: formatInteger(pick(data, ["height", "block_height", "blockHeight"])),
     hashrate: formatHashrate(pick(data, ["hash_rate", "hashrate", "network_hashrate"])),

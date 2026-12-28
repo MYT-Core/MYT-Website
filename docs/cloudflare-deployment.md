@@ -8,11 +8,11 @@ Node.js hosting (`pnpm build` + `pnpm start`) keeps working unchanged.
 
 | Tool | Version | Where |
 | --- | --- | --- |
-| Node.js | 24.22.1 | `.node-version` (Workers Builds reads it) |
+| Node.js | 24.24.0 | `.node-version` (Workers Builds reads it) |
 | pnpm | 11.25.0 | `packageManager` in `package.json` |
-| Next.js / React | 16.4.6 / 19.3.1 | `dependencies` |
-| wrangler | 4.170.0 | `devDependencies` |
-| @opennextjs/cloudflare | 1.20.19 (brings @opennextjs/aws 4.2.1) | `devDependencies` |
+| Next.js / React | 16.5.3 / 19.3.1 | `dependencies` |
+| wrangler | 4.176.0 | `devDependencies` |
+| @opennextjs/cloudflare | 1.21.2 (brings @opennextjs/aws 4.3.1) | `devDependencies` |
 | compatibility date | 2026-11-29 | `wrangler.jsonc` |
 
 All versions are exact; `pnpm-lock.yaml` is authoritative.
