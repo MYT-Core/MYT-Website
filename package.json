@@ -19,12 +19,12 @@
   "dependencies": {
     "geist": "1.9.2",
     "lucide-react": "0.454.0",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.20.19",
+    "@opennextjs/cloudflare": "1.21.2",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -33,6 +33,6 @@
     "typescript": "^5",
     "vite": "8.4.1",
     "vitest": "5.1.2",
-    "wrangler": "4.170.0"
+    "wrangler": "4.176.0"
   }
 }

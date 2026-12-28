@@ -74,12 +74,12 @@ describe("dependency policy", () => {
     for (const [name, version] of Object.entries(pinned)) {
       expect(version, name).toMatch(/^\d+\.\d+\.\d+(-[\w.]+)?$/)
     }
-    expect(pkg.devDependencies.wrangler).toBe("4.170.0")
-    expect(pkg.devDependencies["@opennextjs/cloudflare"]).toBe("1.20.19")
-    expect(pkg.dependencies.next).toBe("16.4.6")
+    expect(pkg.devDependencies.wrangler).toBe("4.176.0")
+    expect(pkg.devDependencies["@opennextjs/cloudflare"]).toBe("1.21.2")
+    expect(pkg.dependencies.next).toBe("16.5.3")
     expect(pkg.dependencies.react).toBe("19.3.1")
     expect(pkg.packageManager).toBe("pnpm@11.25.0")
-    expect(read("pnpm-lock.yaml")).toMatch(/'@opennextjs\/aws@4\.2\.1'/)
+    expect(read("pnpm-lock.yaml")).toMatch(/'@opennextjs\/aws@4\.3\.1'/)
   })
 
   it("contains no analytics or tracking package", () => {
@@ -94,7 +94,7 @@ describe("dependency policy", () => {
     expect(pkg.scripts["cf:build"]).toBe("opennextjs-cloudflare build")
     expect(pkg.scripts["cf:deploy"]).toBe("opennextjs-cloudflare deploy")
     expect(pkg.scripts["cf:upload"]).toBe("opennextjs-cloudflare upload")
-    expect(read(".node-version").trim()).toBe("24.22.1")
+    expect(read(".node-version").trim()).toBe("24.24.0")
   })
 })
 
