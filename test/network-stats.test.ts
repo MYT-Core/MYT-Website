@@ -196,6 +196,27 @@ describe("upstream request", () => {
     expect(await failure(fetchUpstreamStats(statsUrl, fetch))).toBe("stream")
   })
 
+  it("does not present frozen Explorer data as live", async () => {
+    let t = Date.parse("2026-12-23T12:00:00Z")
+    let current = true
+    const service = createNetworkStatsService({
+      env: () => ({}),
+      now: () => t,
+      log: () => undefined,
+      fetch: async () => jsonResponse({
+        status: "success",
+        data: { status: current, current, height: 380903, hash_rate: 45695, target: 60 },
+      }),
+    })
+    expect((await service.get()).live).toBe(true)
+    current = false // daemon of the Explorer unreachable, snapshot repeated
+    t += 10 * 60_000
+    const stale = await service.get()
+    expect(stale).toMatchObject({ live: false, blockHeight: "380,903", updatedAt: "2026-12-23T12:00:00.000Z" })
+    t += 6 * 60 * 60_000
+    expect(await service.get()).toMatchObject({ live: false, blockHeight: "\u2014", updatedAt: null })
+  })
+
   it("rejects an upstream error status in the JSON envelope", async () => {
     for (const status of ["error", "fail", false]) {
       const { fetch } = recordingFetch(() => jsonResponse({ ...explorerBody, status }))
