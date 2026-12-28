@@ -30,7 +30,7 @@
     "@types/react-dom": "^19",
     "esbuild": "0.28.2",
     "miniflare": "5.20261217.1",
-    "typescript": "^5",
+    "typescript": "^7",
     "vite": "8.4.1",
     "vitest": "5.1.2",
     "wrangler": "4.177.0"
