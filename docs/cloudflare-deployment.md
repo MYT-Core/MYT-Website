@@ -11,7 +11,7 @@ Node.js hosting (`pnpm build` + `pnpm start`) keeps working unchanged.
 | Node.js | 24.24.0 | `.node-version` (Workers Builds reads it) |
 | pnpm | 11.25.0 | `packageManager` in `package.json` |
 | Next.js / React | 16.5.3 / 19.3.1 | `dependencies` |
-| wrangler | 4.176.0 | `devDependencies` |
+| wrangler | 4.177.0 | `devDependencies` |
 | @opennextjs/cloudflare | 1.21.2 (brings @opennextjs/aws 4.3.1) | `devDependencies` |
 | compatibility date | 2026-11-29 | `wrangler.jsonc` |
 

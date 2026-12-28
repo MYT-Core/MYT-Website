@@ -74,7 +74,7 @@ describe("dependency policy", () => {
     for (const [name, version] of Object.entries(pinned)) {
       expect(version, name).toMatch(/^\d+\.\d+\.\d+(-[\w.]+)?$/)
     }
-    expect(pkg.devDependencies.wrangler).toBe("4.176.0")
+    expect(pkg.devDependencies.wrangler).toBe("4.177.0")
     expect(pkg.devDependencies["@opennextjs/cloudflare"]).toBe("1.21.2")
     expect(pkg.dependencies.next).toBe("16.5.3")
     expect(pkg.dependencies.react).toBe("19.3.1")
